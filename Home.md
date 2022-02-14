@@ -11,7 +11,12 @@
     {    
         for (int i = 0; i < array.GetLength(0); i++)
             {
-                for (int j = 0; j < array.GetLength(1); j++) //@1     (En las instrucciones de bajo nivel, se hace una cuenta en un "arreglo de 1 dimension", pero 
+                for (int j = 0; j < array.GetLength(1); j++) //@16384
+                                                               D=A
+                                                               @0
+                                                               M=D
+                                                               (SALTO)
+                                                               @1     (En las instrucciones de bajo nivel, se hace una cuenta en un "arreglo de 1 dimension", pero 
                                                                D=M     en mi implementación de alto nivel, decidí crear un arreglo de 2 dimensiones para emular la 
                                                                @0      pantalla)
                                                                A=M
@@ -42,7 +47,8 @@
             }
     }
 
-    while(true){                         //Ciclo Infinito
+    while(true){                         //Ciclo Infinito      @0
+                                                               0;JMP
         	KBD = (Console.ReadLine());  //Chequeo del teclado
                                                                @24576
                                                                D=M
